@@ -1,0 +1,5 @@
+// Fonte del pacchetto public/vendor/firebase.js (vedi README per ricrearlo)
+import { initializeApp } from 'firebase/app';
+import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserPopupRedirectResolver, onAuthStateChanged, signInWithPopup, signInWithCredential, signInWithEmailAndPassword, sendPasswordResetEmail, GoogleAuthProvider, signOut, connectAuthEmulator } from 'firebase/auth';
+import { getFirestore, collection, doc, query, where, orderBy, getDocs, writeBatch, serverTimestamp, Timestamp, connectFirestoreEmulator } from 'firebase/firestore/lite';
+self.FB = { initializeApp, initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserPopupRedirectResolver, onAuthStateChanged, signInWithPopup, signInWithCredential, signInWithEmailAndPassword, sendPasswordResetEmail, GoogleAuthProvider, signOut, connectAuthEmulator, getFirestore, collection, doc, query, where, orderBy, getDocs, writeBatch, serverTimestamp, Timestamp, connectFirestoreEmulator };

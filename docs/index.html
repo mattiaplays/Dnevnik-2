@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dnevnik 2</title>
+<meta name="claude:search" content="Aplikacija v slovenščini za vodenje dnevnika smučarskih treningov: vnos treninga, grafi in baza podatkov. Omogoča popravke z zabeleženimi spremembami, izvoz v preglednico in varno brisanje v več korakih. Temno modra začetna stran s tremi velikimi gumbi.">
+<meta name="theme-color" content="#102a43">
+<!--PWA-->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dnevnik 2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<!--/PWA-->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="glava"></header>
+<main id="vista"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<!--SEME-->
+<script src="logo.js"></script>
+<script src="nastavitve.js"></script>
+<script src="logic.js"></script>
+<script src="xlsx.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+<!--PWA-->
+<script defer src="vendor/firebase.js"></script>
+<script defer src="sync.js"></script>
+<!--/PWA-->
+</body>
+</html>
