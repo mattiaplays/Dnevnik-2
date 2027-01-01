@@ -1,5 +1,5 @@
 /* Po prvem odprtju aplikacija deluje brez povezave. */
-const V = 'drugi-c98f3fafb4', F = ['./', 'style.css', 'logo.js', 'logic.js', 'xlsx.js', 'app.js', 'nastavitve.js', 'firebase-config.js', 'sync.js', 'vendor/firebase.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const V = 'drugi-5f33501592', F = ['./', 'style.css', 'logo.js', 'logic.js', 'xlsx.js', 'app.js', 'nastavitve.js', 'firebase-config.js', 'sync.js', 'vendor/firebase.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(F.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('drugi-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

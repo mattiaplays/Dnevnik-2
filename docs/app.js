@@ -43,12 +43,17 @@ const zamenjaj = h => { sklad[sklad.length - 1] = h; try { history.replaceState(
 const vrhStrani = (t, naz) => { glava.innerHTML = `<button aria-label="Nazaj" data-h="${naz}">${ik('nazaj')}</button><h1>${e(t)}</h1>`; };
 let nal = null;
 if (self.claude?.use) self.claude.use('downloads').then(x => (nal = x), () => 0);
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
 async function prenesi(blob, ime) {
   try {
     if (PRED && self.claude?.use) { nal = nal || await self.claude.use('downloads'); if (!nal) { toast('V tem predogledu prenos ni na voljo.'); return false; } await nal.save({ filename: ime, data: blob }); return true; }
     const f = new File([blob], ime, { type: blob.type });
-    if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [f] })) { await navigator.share({ files: [f] }); return true; }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = ime; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); return true;
+    /* Chrome ne dovoli deljenja .json in .xlsx, zato deljenje samo na iPhonu in iPadu, drugje navaden prenos */
+    if (IOS && navigator.canShare?.({ files: [f] })) {
+      try { await navigator.share({ files: [f] }); return true; } catch (x) { if (x.name === 'AbortError') return false; }
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = ime; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4);
+    toast(IOS ? 'Datoteka je v aplikaciji Datoteke.' : 'Datoteka je v mapi Prenosi.'); return true;
   } catch { toast('Datoteka ni bila shranjena.'); return false; }
 }
 const izvozi = () => prenesi(self.izvoziXlsx(zapisi), `${APP.kljuc === 'dnevnik' ? 'dnevnik-treningov' : e(APP.ime).toLowerCase().replace(/\W+/g, '-')}-${D.iso(new Date())}.xlsx`);
